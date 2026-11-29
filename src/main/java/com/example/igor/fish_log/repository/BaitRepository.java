@@ -1,0 +1,9 @@
+package com.example.igor.fish_log.repository;
+
+import com.example.igor.fish_log.domain.entities.Bait;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface BaitRepository extends JpaRepository<Bait, Long> {
+}
