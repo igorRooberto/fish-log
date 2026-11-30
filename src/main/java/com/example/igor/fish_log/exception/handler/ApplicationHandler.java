@@ -1,0 +1,30 @@
+package com.example.igor.fish_log.exception.handler;
+
+import com.example.igor.fish_log.exception.custom.ConflictException;
+import com.example.igor.fish_log.exception.response.ErrorMessage;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import java.time.Instant;
+import java.util.List;
+
+@RestControllerAdvice
+public class ApplicationHandler {
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ErrorMessage> handleConflictException(ConflictException ex, HttpServletRequest request){
+        ErrorMessage errorMessage = new ErrorMessage(
+               Instant.now(),
+                409,
+                "CONFLICT",
+                ex.getMessage(),
+                request.getRequestURI(),
+                List.of()
+        );
+
+        return ResponseEntity.status(409).body(errorMessage);
+    }
+
+
+}
