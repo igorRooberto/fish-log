@@ -1,6 +1,7 @@
 package com.example.igor.fish_log.exception.handler;
 
 import com.example.igor.fish_log.exception.custom.ConflictException;
+import com.example.igor.fish_log.exception.custom.NotFoundException;
 import com.example.igor.fish_log.exception.response.ErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +25,20 @@ public class ApplicationHandler {
         );
 
         return ResponseEntity.status(409).body(errorMessage);
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ErrorMessage> handleNotFoundException(NotFoundException ex, HttpServletRequest request){
+        ErrorMessage errorMessage = new ErrorMessage(
+                Instant.now(),
+                404,
+                "NOT_FOUND",
+                ex.getMessage(),
+                request.getRequestURI(),
+                List.of()
+        );
+
+        return ResponseEntity.status(404).body(errorMessage);
     }
 
 
