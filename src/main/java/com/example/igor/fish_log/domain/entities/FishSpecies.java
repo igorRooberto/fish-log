@@ -37,4 +37,10 @@ public class FishSpecies {
         this.scientificName = scientificName;
         this.description = description;
     }
+
+    public void updateFishSpecie(String commonName, String scientificName, String description){
+        this.commonName = commonName;
+        this.scientificName = scientificName;
+        this.description = description;
+    }
 }
