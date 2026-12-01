@@ -1,0 +1,51 @@
+FieldErrorMessage:
+  type: object
+  required:
+    - field
+    - message
+  properties:
+    field:
+      type: string
+      description: Nome do campo que falhou na validação
+      example: commonName
+    message:
+      type: string
+      description: Mensagem de erro da validação
+      example: Common name is required
+
+ErrorMessage:
+  type: object
+  required:
+    - timestamp
+    - status
+    - error
+    - message
+    - path
+    - details
+  properties:
+    timestamp:
+      type: string
+      format: date-time
+      description: Data e hora em que o erro ocorreu
+      example: '2026-11-30T23:35:00Z'
+    status:
+      type: integer
+      description: Código de status HTTP
+      example: 400
+    error:
+      type: string
+      description: Descrição do status HTTP
+      example: BAD_REQUEST
+    message:
+      type: string
+      description: Mensagem geral do erro
+      example: Invalid Request
+    path:
+      type: string
+      description: Caminho do endpoint que gerou o erro
+      example: /api/v1/fish-species
+    details:
+      type: array
+      description: Lista de erros específicos por campo (vazia quando não for erro de validação)
+      items:
+        $ref: '#/FieldErrorMessage'

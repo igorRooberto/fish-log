@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: Fish Log API
+  description: API para registro e gerenciamento de espécies de peixes, iscas e pescarias.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor Local
+
+tags:
+  - name: Fish Species
+    description: Operações relacionadas ao cadastro de espécies de peixes
+
+paths:
+  /api/v1/fish-species:
+    $ref: './paths/fish-species-endpoints.yaml'
+
+components:
+  schemas:
+    FishSpecieRequestDTO:
+      $ref: './schemas/fish-species-dtos.yaml#/FishSpecieRequestDTO'

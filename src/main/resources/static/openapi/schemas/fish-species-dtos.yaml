@@ -1,0 +1,22 @@
+FishSpecieRequestDTO:
+  type: object
+  required:
+    - commonName
+    - scientificName
+    - description
+  properties:
+    commonName:
+      type: string
+      minLength: 1
+      description: Nome popular da espécie
+      example: Tucunaré Azul
+    scientificName:
+      type: string
+      minLength: 1
+      description: Nome científico da espécie
+      example: Cichla piquiti
+    description:
+      type: string
+      minLength: 1
+      description: Descrição e características da espécie
+      example: Peixe predador de água doce muito apreciado na pesca esportiva.
