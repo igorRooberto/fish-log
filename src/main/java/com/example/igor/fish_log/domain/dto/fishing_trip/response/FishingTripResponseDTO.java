@@ -1,7 +1,10 @@
 package com.example.igor.fish_log.domain.dto.fishing_trip.response;
 
+import lombok.Builder;
+
 import java.time.LocalDateTime;
 
+@Builder
 public record FishingTripResponseDTO(
 
         Long id,

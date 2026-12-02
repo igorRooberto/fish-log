@@ -1,8 +1,11 @@
 package com.example.igor.fish_log.domain.dto._catch.response;
 
+import lombok.Builder;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Builder
 public record CatchResponseDTO(
 
         Long id,
