@@ -1,4 +1,4 @@
-package com.example.igor.fish_log.domain.dto.fish_species.request;
+package com.example.igor.fish_log.domain.dto.fish_species.response;
 
 import lombok.Builder;
 

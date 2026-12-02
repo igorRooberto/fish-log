@@ -1,13 +1,12 @@
 package com.example.igor.fish_log.controller;
 
 import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieRequestDTO;
-import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieResponseDTO;
+import com.example.igor.fish_log.domain.dto.fish_species.response.FishSpecieResponseDTO;
 import com.example.igor.fish_log.usecases.fish_species.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
