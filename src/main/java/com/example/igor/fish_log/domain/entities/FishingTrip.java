@@ -40,4 +40,11 @@ public class FishingTrip {
         this.location = location;
         this.notes = notes;
     }
+
+    public void updateFishingTrip(LocalDateTime startDateTime, LocalDateTime endDateTime, String location, String notes ){
+        this.startDateTime = startDateTime;
+        this.endDateTime = endDateTime;
+        this.location = location;
+        this.notes = notes;
+    }
 }
