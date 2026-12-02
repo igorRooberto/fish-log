@@ -2,6 +2,7 @@ package com.example.igor.fish_log.usecases.bait;
 
 import com.example.igor.fish_log.domain.dto.bait.request.BaitRequestDTO;
 import com.example.igor.fish_log.domain.entities.Bait;
+import com.example.igor.fish_log.exception.custom.ConflictException;
 import com.example.igor.fish_log.exception.custom.NotFoundException;
 import com.example.igor.fish_log.repository.BaitRepository;
 import jakarta.transaction.Transactional;
@@ -19,6 +20,10 @@ public class UpdateBaitUseCase {
 
         Bait bait = baitRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Bait Not Found"));
+
+        if (baitRepository.existsByNameAndIdNot(requestDTO.name(), id)) {
+            throw new ConflictException("Bait already exists");
+        }
 
         bait.updateBait(
                 requestDTO.name(),
