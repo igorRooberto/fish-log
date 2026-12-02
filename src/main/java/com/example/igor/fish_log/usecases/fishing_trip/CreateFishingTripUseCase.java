@@ -16,9 +16,10 @@ public class CreateFishingTripUseCase {
     public Long execute(FishingTripRequestDTO requestDTO){
 
         FishingTrip fishingTrip = FishingTripMapper.toEntity(requestDTO);
-        FishingTrip fishingTripSaved= fishingTripRepository.save(fishingTrip);
-        return fishingTripSaved.getId();
 
+        FishingTrip fishingTripSaved= fishingTripRepository.save(fishingTrip);
+
+        return fishingTripSaved.getId();
     }
 
 }
