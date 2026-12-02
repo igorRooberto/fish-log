@@ -1,7 +1,7 @@
-package com.example.igor.fish_log.mapper.fish_species;
+package com.example.igor.fish_log.mapper;
 
 import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieRequestDTO;
-import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieResponseDTO;
+import com.example.igor.fish_log.domain.dto.fish_species.response.FishSpecieResponseDTO;
 import com.example.igor.fish_log.domain.entities.FishSpecies;
 
 public class FishSpeciesMapper {

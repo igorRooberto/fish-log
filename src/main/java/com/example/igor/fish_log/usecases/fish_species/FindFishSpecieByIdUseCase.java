@@ -1,9 +1,9 @@
 package com.example.igor.fish_log.usecases.fish_species;
 
-import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieResponseDTO;
+import com.example.igor.fish_log.domain.dto.fish_species.response.FishSpecieResponseDTO;
 import com.example.igor.fish_log.domain.entities.FishSpecies;
 import com.example.igor.fish_log.exception.custom.NotFoundException;
-import com.example.igor.fish_log.mapper.fish_species.FishSpeciesMapper;
+import com.example.igor.fish_log.mapper.FishSpeciesMapper;
 import com.example.igor.fish_log.repository.FishSpeciesRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
