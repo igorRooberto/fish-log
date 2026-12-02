@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -17,6 +18,7 @@ import java.net.URI;
 @RestController
 @RequestMapping("/api/v1/fishing-trip")
 @RequiredArgsConstructor
+@Validated
 public class FishingTripController {
 
     private final CreateFishingTripUseCase createFishingTripUseCase;
@@ -46,36 +48,23 @@ public class FishingTripController {
             @RequestParam(name = "size", defaultValue = "10")
             @Min(1) @Max(30) int size
     ) {
-        return ResponseEntity.ok(
-                findAllFishingTripsUseCase.execute(page, size)
-        );
+        return ResponseEntity.ok(findAllFishingTripsUseCase.execute(page, size));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FishingTripResponseDTO> findById(
-            @PathVariable Long id
-    ) {
-        return ResponseEntity.ok(
-                findFishingTripByIdUseCase.execute(id)
-        );
+    public ResponseEntity<FishingTripResponseDTO> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(findFishingTripByIdUseCase.execute(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateFishingTrip(
-            @RequestBody @Valid FishingTripRequestDTO requestDTO,
-            @PathVariable Long id
-    ) {
+    public ResponseEntity<Void> updateFishingTrip(@RequestBody @Valid FishingTripRequestDTO requestDTO, @PathVariable Long id) {
         updateFishingTripUseCase.execute(id, requestDTO);
-
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFishingTrip(
-            @PathVariable Long id
-    ) {
+    public ResponseEntity<Void> deleteFishingTrip(@PathVariable Long id) {
         deleteFishingTripUseCase.execute(id);
-
         return ResponseEntity.noContent().build();
     }
 

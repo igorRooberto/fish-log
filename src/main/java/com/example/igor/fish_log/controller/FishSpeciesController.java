@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -17,6 +18,7 @@ import java.net.URI;
 @RestController
 @RequestMapping("/api/v1/fish-species")
 @RequiredArgsConstructor
+@Validated
 public class FishSpeciesController{
 
     private final CreateFishSpeciesUseCase createFishSpeciesUseCase;
@@ -55,8 +57,7 @@ public class FishSpeciesController{
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateFishSpecie(@RequestBody @Valid FishSpecieRequestDTO requestDTO,
-                                                 @PathVariable Long id){
+    public ResponseEntity<Void> updateFishSpecie(@RequestBody @Valid FishSpecieRequestDTO requestDTO, @PathVariable Long id){
         updateFishSpecieUseCase.execute(id, requestDTO);
         return ResponseEntity.noContent().build();
     }
