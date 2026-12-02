@@ -35,4 +35,10 @@ public class Bait {
         this.type = type;
         this.description = description;
     }
+
+    public void updateBait(String name, String type, String description) {
+        this.name = name;
+        this.type = type;
+        this.description = description;
+    }
 }

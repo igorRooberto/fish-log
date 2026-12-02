@@ -14,7 +14,7 @@ public class BaitMapper {
                 .build();
     }
 
-    public static BaitResponseDTO toResponse(Bait bait){
+    public static BaitResponseDTO toResponseDTO(Bait bait){
         return BaitResponseDTO.builder()
                 .id(bait.getId())
                 .name(bait.getName())
