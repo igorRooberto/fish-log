@@ -1,4 +1,13 @@
 package com.example.igor.fish_log.domain.dto.fishing_trip.response;
 
-public record FishingTripResponseDTO() {
+import java.time.LocalDateTime;
+
+public record FishingTripResponseDTO(
+
+        Long id,
+        LocalDateTime startDateTime,
+        LocalDateTime endDateTime,
+        String location,
+        String notes
+) {
 }
