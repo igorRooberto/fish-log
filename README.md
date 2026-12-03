@@ -72,3 +72,6 @@ A API disponibiliza os seguintes recursos REST sob o prefixo base `/api/v1`:
   "endDateTime": "2026-12-03T16:00:00"
 }
 ```
+**Response (`201 Created`):**
+* **Body:** vazio
+* **Header:** `Location: /api/v1/fishing-trips/{id}`
