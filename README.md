@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/OpenAPI-3.0-green" alt="OpenAPI">
 </p>
 
-## About Fish Log
+## Sobre o Fish Log
 
 Fish Log é uma API REST desenvolvida com Java 21 e Spring Boot para centralizar e simplificar o registro de atividades de pesca. O projeto foi pensado para tornar o gerenciamento de dados de campo organizado, confiável e fácil de integrar, oferecendo recursos essenciais como:
 
