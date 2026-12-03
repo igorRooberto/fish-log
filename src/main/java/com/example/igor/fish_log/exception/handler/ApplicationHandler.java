@@ -2,6 +2,7 @@ package com.example.igor.fish_log.exception.handler;
 
 import com.example.igor.fish_log.exception.custom.ConflictException;
 import com.example.igor.fish_log.exception.custom.NotFoundException;
+import com.example.igor.fish_log.exception.custom.UnprocessableEntityException;
 import com.example.igor.fish_log.exception.response.ErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
@@ -41,5 +42,18 @@ public class ApplicationHandler {
         return ResponseEntity.status(404).body(errorMessage);
     }
 
+    @ExceptionHandler(UnprocessableEntityException.class)
+    public ResponseEntity<ErrorMessage> handleUnprocessableEntityException(UnprocessableEntityException ex, HttpServletRequest request){
+        ErrorMessage errorMessage = new ErrorMessage(
+                Instant.now(),
+                422,
+                "UNPROCESSABLE_ENTITY",
+                ex.getMessage(),
+                request.getRequestURI(),
+                List.of()
+        );
+
+        return ResponseEntity.status(422).body(errorMessage);
+    }
 
 }
