@@ -1,0 +1,92 @@
+post:
+  tags:
+    - Fishing Trip
+  summary: Registra uma nova pescaria
+  description: Cria um registro de pescaria e retorna a URI do recurso no cabeçalho Location.
+  operationId: createFishingTrip
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../schemas/fishing-trip/request.yaml'
+  responses:
+    '201':
+      description: Pescaria registrada com sucesso
+      headers:
+        Location:
+          description: URI da pescaria criada
+          schema:
+            type: string
+            format: uri
+            example: http://localhost:8080/api/v1/fishing-trip/1
+    '400':
+      description: Erro de validação nos dados enviados
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T23:25:00Z'
+            status: 400
+            error: BAD_REQUEST
+            message: Invalid Request
+            path: /api/v1/fishing-trip
+            details:
+              - field: location
+                message: Location is required
+
+get:
+  tags:
+    - Fishing Trip
+  summary: Lista as pescarias registradas
+  description: Retorna uma lista paginada de pescarias ordenada por ID.
+  operationId: findAllFishingTrips
+  parameters:
+    - name: page
+      in: query
+      required: false
+      description: Número da página (começa em zero)
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+    - name: size
+      in: query
+      required: false
+      description: Quantidade de registros por página
+      schema:
+        type: integer
+        default: 10
+        minimum: 1
+        maximum: 30
+  responses:
+    '200':
+      description: Lista de pescarias retornada com sucesso
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              content:
+                type: array
+                items:
+                  $ref: '../../schemas/fishing-trip/response.yaml'
+              totalElements:
+                type: integer
+                example: 1
+              totalPages:
+                type: integer
+                example: 1
+              size:
+                type: integer
+                example: 10
+              number:
+                type: integer
+                example: 0
+    '400':
+      description: Parâmetros de paginação inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'

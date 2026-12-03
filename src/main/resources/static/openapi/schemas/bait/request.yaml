@@ -1,0 +1,23 @@
+type: object
+title: BaitRequestDTO
+description: Dados de entrada para cadastrar ou atualizar uma isca.
+required:
+  - name
+  - type
+  - description
+properties:
+  name:
+    type: string
+    minLength: 1
+    description: Nome da isca
+    example: Zig Zarinha 90
+  type:
+    type: string
+    minLength: 1
+    description: Tipo ou categoria da isca (ex. superfície, meia-água, fundo, natural)
+    example: Superfície (Zara)
+  description:
+    type: string
+    minLength: 1
+    description: Descrição, cor, tamanho ou características da isca
+    example: Isca artificial de superfície com ação errática, cor osso, 9 cm.
