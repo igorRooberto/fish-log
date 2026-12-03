@@ -1,0 +1,115 @@
+get:
+  tags:
+    - Fish Species
+  summary: Busca uma espécie pelo ID
+  description: Retorna os dados de uma espécie de peixe cadastrada.
+  operationId: findFishSpeciesById
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador da espécie
+      schema:
+        type: integer
+        format: int64
+      example: 1
+  responses:
+    '200':
+      description: Espécie encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/fish-species/response.yaml'
+          example:
+            commonName: Tucunaré Azul
+            scientificName: Cichla piquiti
+            description: Peixe predador de água doce.
+    '404':
+      description: Espécie não encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T15:30:00Z'
+            status: 404
+            error: NOT_FOUND
+            message: Fish species not found
+            path: /api/v1/fish-species/1
+            details: []
+
+put:
+  tags:
+    - Fish Species
+  summary: Atualiza uma espécie de peixe
+  description: Atualiza os dados de uma espécie cadastrada.
+  operationId: updateFishSpecies
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../schemas/fish-species/request.yaml'
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador da espécie
+      schema:
+        type: integer
+        format: int64
+      example: 1
+  responses:
+    '204':
+      description: Espécie atualizada com sucesso
+    '400':
+      description: Erro de validação nos dados enviados
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+    '404':
+      description: Espécie não encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T15:30:00Z'
+            status: 404
+            error: NOT_FOUND
+            message: Fish species not found
+            path: /api/v1/fish-species/1
+            details: []
+
+delete:
+  tags:
+    - Fish Species
+  summary: Exclui uma espécie de peixe
+  description: Exclui uma espécie cadastrada, desde que não existam capturas associadas a ela. Se o ID não existir, nenhuma ação será realizada.
+  operationId: deleteFishSpecies
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador da espécie
+      schema:
+        type: integer
+        format: int64
+      example: 1
+  responses:
+    '204':
+      description: Espécie excluída ou ID inexistente
+    '409':
+      description: Não é possível excluir uma espécie que possui capturas registradas
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T15:30:00Z'
+            status: 409
+            error: CONFLICT
+            message: Cannot delete fish species with registered catches
+            path: /api/v1/fish-species/1
+            details: []

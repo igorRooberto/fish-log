@@ -11,12 +11,61 @@ servers:
 tags:
   - name: Fish Species
     description: Operações relacionadas ao cadastro de espécies de peixes
+  - name: Bait
+    description: Operações relacionadas ao cadastro de iscas
+  - name: Fishing Trip
+    description: Operações relacionadas ao registro e gerenciamento de pescarias
+  - name: Catch
+    description: Operações relacionadas ao registro e gerenciamento de capturas
 
 paths:
+
   /api/v1/fish-species:
-    $ref: './paths/fish-species-endpoints.yaml'
+    $ref: './paths/fish-species/fish-species.yaml'
+  /api/v1/fish-species/{id}:
+    $ref: './paths/fish-species/fish-species-by-id.yaml'
+
+  /api/v1/catch:
+    $ref: './paths/catch/catch.yaml'
+  /api/v1/catch/{id}:
+    $ref: './paths/catch/catch-by-id.yaml'
+
+  /api/v1/fishing-trip:
+    $ref: './paths/fishing-trip/fishing-trip.yaml'
+
+  /api/v1/fishing-trip/{id}:
+    $ref: './paths/fishing-trip/fishing-trip-by-id.yaml'
+
+  /api/v1/bait:
+    $ref: './paths/bait/bait.yaml'
+
+  /api/v1/bait/{id}:
+    $ref: './paths/bait/bait-by-id.yaml'
 
 components:
   schemas:
+
     FishSpecieRequestDTO:
-      $ref: './schemas/fish-species-dtos.yaml#/FishSpecieRequestDTO'
+      $ref: './schemas/fish-species/request.yaml'
+    FishSpecieResponseDTO:
+      $ref: './schemas/fish-species/response.yaml'
+
+    CatchRequestDTO:
+      $ref: './schemas/catch/request.yaml'
+    CatchResponseDTO:
+      $ref: './schemas/catch/response.yaml'
+
+    BaitRequestDTO:
+      $ref: './schemas/bait/request.yaml'
+    BaitResponseDTO:
+      $ref: './schemas/bait/response.yaml'
+
+    FishingTripRequestDTO:
+      $ref: './schemas/fishing-trip/request.yaml'
+    FishingTripResponseDTO:
+      $ref: './schemas/fishing-trip/response.yaml'
+
+    ErrorMessage:
+      $ref: './schemas/errors/error-response.yaml'
+    FieldErrorMessage:
+      $ref: './schemas/errors/field-error.yaml'

@@ -1,0 +1,105 @@
+post:
+  tags:
+    - Catch
+  summary: Registra uma nova captura
+  description: Cria um registro de captura vinculado a uma espécie de peixe e a uma pescaria, retornando a URI do recurso no cabeçalho Location.
+  operationId: createCatch
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../schemas/catch/request.yaml'
+  responses:
+    '201':
+      description: Captura registrada com sucesso
+      headers:
+        Location:
+          description: URI da captura criada
+          schema:
+            type: string
+            format: uri
+            example: http://localhost:8080/api/v1/catch/1
+    '400':
+      description: Erro de validação nos dados enviados
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T23:20:00Z'
+            status: 400
+            error: BAD_REQUEST
+            message: Invalid Request
+            path: /api/v1/catch
+            details:
+              - field: weight
+                message: Weight is required
+    '404':
+      description: Espécie de peixe ou pescaria não encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
+          example:
+            timestamp: '2026-12-02T23:20:00Z'
+            status: 404
+            error: NOT_FOUND
+            message: Fish Species Not Found
+            path: /api/v1/catch
+            details: []
+
+get:
+  tags:
+    - Catch
+  summary: Lista as capturas registradas
+  description: Retorna uma lista paginada de capturas ordenada por ID.
+  operationId: findAllCatches
+  parameters:
+    - name: page
+      in: query
+      required: false
+      description: Número da página (começa em zero)
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+    - name: size
+      in: query
+      required: false
+      description: Quantidade de registros por página
+      schema:
+        type: integer
+        default: 10
+        minimum: 1
+        maximum: 30
+  responses:
+    '200':
+      description: Lista de capturas retornada com sucesso
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              content:
+                type: array
+                items:
+                  $ref: '../../schemas/catch/response.yaml'
+              totalElements:
+                type: integer
+                example: 1
+              totalPages:
+                type: integer
+                example: 1
+              size:
+                type: integer
+                example: 10
+              number:
+                type: integer
+                example: 0
+    '400':
+      description: Parâmetros de paginação inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../schemas/errors/error-response.yaml'
