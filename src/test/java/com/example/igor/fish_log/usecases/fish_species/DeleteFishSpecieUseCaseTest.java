@@ -1,4 +1,4 @@
-package com.example.igor.fish_log.fish_species.usecases.fish_species;
+package com.example.igor.fish_log.usecases.fish_species;
 
 import com.example.igor.fish_log.domain.entities.FishSpecies;
 import com.example.igor.fish_log.repository.CatchRepository;

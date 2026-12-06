@@ -7,8 +7,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface FishSpeciesRepository extends JpaRepository<FishSpecies, Long> {
 
-    boolean existsByCommonNameOrScientificName(
-            String commonName,
-            String scientificName
-    );
+    boolean existsByCommonName(String commonName);
+
+    boolean existsByScientificName(String scientificName);
 }
