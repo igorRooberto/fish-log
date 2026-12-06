@@ -1,4 +1,4 @@
-package com.example.igor.fish_log.fish_species.validation;
+package com.example.igor.fish_log.domain.dto.fish_species.request;
 
 import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieRequestDTO;
 import jakarta.validation.ConstraintViolation;

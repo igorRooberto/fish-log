@@ -3,13 +3,13 @@ spring:
     name: fish-log
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/fish_log
+    url: jdbc:postgresql://localhost:5440/fish_log
     username: postgres
     password: 123456
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
 
 springdoc:
   swagger-ui:

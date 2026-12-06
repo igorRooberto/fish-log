@@ -16,10 +16,12 @@ public class CreateFishSpeciesUseCase {
 
     public Long execute(FishSpecieRequestDTO requestDTO){
 
-        if(fishSpeciesRepository.existsByCommonNameOrScientificName(
-                requestDTO.commonName(),
-                requestDTO.scientificName())){
-            throw new ConflictException("A fish species with the provided name already exists");
+        if(fishSpeciesRepository.existsByCommonName(requestDTO.commonName())){
+            throw new ConflictException("A fish species with the common name already exists");
+        }
+
+        if(fishSpeciesRepository.existsByScientificName(requestDTO.scientificName())){
+            throw new ConflictException("A fish species with the scientific name already exists");
         }
 
         FishSpecies fishSpecie = FishSpeciesMapper.toEntity(requestDTO);

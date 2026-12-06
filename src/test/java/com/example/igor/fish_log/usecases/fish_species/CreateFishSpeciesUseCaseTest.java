@@ -1,4 +1,4 @@
-package com.example.igor.fish_log.fish_species.usecases.fish_species;
+package com.example.igor.fish_log.usecases.fish_species;
 
 import com.example.igor.fish_log.domain.dto.fish_species.request.FishSpecieRequestDTO;
 import com.example.igor.fish_log.domain.entities.FishSpecies;
@@ -37,25 +37,22 @@ public class CreateFishSpeciesUseCaseTest {
                 .id(1L)
                 .build();
 
-        when(fishSpeciesRepository.existsByCommonNameOrScientificName
-                (requestDTO.commonName(), requestDTO.scientificName())).thenReturn(false);
+        when(fishSpeciesRepository.existsByCommonName(requestDTO.commonName())).thenReturn(false);
+        when(fishSpeciesRepository.existsByScientificName(requestDTO.scientificName())).thenReturn(false);
         when(fishSpeciesRepository.save(any(FishSpecies.class))).thenReturn(fishSpeciesSaved);
 
         Long result = createFishSpeciesUseCase.execute(requestDTO);
 
         assertEquals(1L, result);
 
-        verify(fishSpeciesRepository, times(1)).existsByCommonNameOrScientificName(
-                requestDTO.commonName(),
-                requestDTO.scientificName()
-        );
-
+        verify(fishSpeciesRepository, times(1)).existsByCommonName(requestDTO.commonName());
+        verify(fishSpeciesRepository, times(1)).existsByScientificName(requestDTO.scientificName());
         verify(fishSpeciesRepository).save(any(FishSpecies.class));
     }
 
     @Test
-    @DisplayName("Should throw ConflictException when common name or scientific name already exists")
-    void shouldThrowConflictExceptionWhenSpeciesAlreadyExists() {
+    @DisplayName("Should throw ConflictException when common name already exists")
+    void shouldThrowConflictExceptionWhenCommonNameAlreadyExists() {
 
         FishSpecieRequestDTO requestDTO = new FishSpecieRequestDTO(
                 "Tilapia",
@@ -63,23 +60,41 @@ public class CreateFishSpeciesUseCaseTest {
                 "Freshwater fish"
         );
 
-        when(fishSpeciesRepository.existsByCommonNameOrScientificName(
-                requestDTO.commonName(),
-                requestDTO.scientificName()
-        )).thenReturn(true);
+        when(fishSpeciesRepository.existsByCommonName(requestDTO.commonName())).thenReturn(true);
 
         ConflictException exception = assertThrows(
                 ConflictException.class,
                 () -> createFishSpeciesUseCase.execute(requestDTO)
         );
 
-        assertEquals("A fish species with the provided name already exists", exception.getMessage());
+        assertEquals("A fish species with the common name already exists", exception.getMessage());
 
-        verify(fishSpeciesRepository, times(1)).existsByCommonNameOrScientificName(
-                requestDTO.commonName(),
-                requestDTO.scientificName()
+        verify(fishSpeciesRepository, times(1)).existsByCommonName(requestDTO.commonName());
+        verify(fishSpeciesRepository, never()).save(any(FishSpecies.class));
+    }
+
+    @Test
+    @DisplayName("Should Throw Conflict Exception When Scientific Name Already Exists")
+    void shouldThrowConflictExceptionWhenScientificNameAlreadyExists(){
+
+        FishSpecieRequestDTO requestDTO = new FishSpecieRequestDTO(
+                "Tilapia",
+                "Oreochromis niloticus",
+                "Freshwater fish"
         );
 
+        when(fishSpeciesRepository.existsByCommonName(requestDTO.commonName())).thenReturn(false);
+        when(fishSpeciesRepository.existsByScientificName(requestDTO.scientificName())).thenReturn(true);
+
+        ConflictException exception = assertThrows(
+                ConflictException.class,
+                () -> createFishSpeciesUseCase.execute(requestDTO)
+        );
+
+        assertEquals("A fish species with the scientific name already exists", exception.getMessage());
+
+        verify(fishSpeciesRepository, times(1)).existsByCommonName(requestDTO.commonName());
+        verify(fishSpeciesRepository, times(1)).existsByScientificName(requestDTO.scientificName());
         verify(fishSpeciesRepository, never()).save(any(FishSpecies.class));
     }
 }

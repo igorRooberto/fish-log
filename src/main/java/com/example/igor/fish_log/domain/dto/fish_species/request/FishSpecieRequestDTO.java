@@ -8,7 +8,7 @@ public record FishSpecieRequestDTO(
         @NotBlank(message = "Common name is required")
         String commonName,
 
-        @NotBlank(message = "Scientific Name is required")
+        @NotBlank(message = "Scientific name is required")
         String scientificName,
 
         @NotBlank(message = "Species description is required")
