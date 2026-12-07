@@ -29,11 +29,11 @@ public class Catch {
     @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fishing_trip_id",nullable = false)
     private FishingTrip fishingTrip;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fish_species_id",nullable = false)
     private FishSpecies fishSpecies;
 
