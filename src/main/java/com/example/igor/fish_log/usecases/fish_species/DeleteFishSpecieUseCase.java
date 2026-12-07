@@ -30,7 +30,7 @@ public class DeleteFishSpecieUseCase {
             );
         }
 
-        fishSpeciesRepository.delete(fishSpecie.get());
+        fishSpeciesRepository.deleteById(id);
     }
 }
 

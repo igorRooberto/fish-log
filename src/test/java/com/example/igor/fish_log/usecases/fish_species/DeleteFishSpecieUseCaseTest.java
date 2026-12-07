@@ -36,7 +36,7 @@ public class DeleteFishSpecieUseCaseTest {
         deleteFishSpecieUseCase.execute(id);
 
         verify(fishSpeciesRepository).findById(id);
-        verify(fishSpeciesRepository).delete(fishSpecies);
+        verify(fishSpeciesRepository).deleteById(id);
     }
 
     @Test
@@ -49,6 +49,6 @@ public class DeleteFishSpecieUseCaseTest {
         deleteFishSpecieUseCase.execute(id);
 
         verify(fishSpeciesRepository).findById(id);
-        verify(fishSpeciesRepository, never()).delete(any());
+        verify(fishSpeciesRepository, never()).deleteById(any());
     }
 }

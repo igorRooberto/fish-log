@@ -21,6 +21,6 @@ public class DeleteBaitUseCase {
             return;
         }
 
-        baitRepository.delete(bait.get());
+        baitRepository.deleteById(id);
     }
 }
