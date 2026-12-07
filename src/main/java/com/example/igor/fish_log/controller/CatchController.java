@@ -22,7 +22,6 @@ import java.net.URI;
 public class CatchController {
 
     private final CreateCatchUseCase createCatchUseCase;
-    private final FindAllCatchesUseCase findAllCatchUseCase;
     private final FindCatchByIdUseCase findCatchByIdUseCase;
     private final UpdateCatchUseCase updateCatchUseCase;
     private final DeleteCatchUseCase deleteCatchUseCase;
@@ -38,16 +37,6 @@ public class CatchController {
                 .toUri();
 
         return ResponseEntity.created(location).build();
-    }
-
-    @GetMapping
-    public ResponseEntity<Page<CatchResponseDTO>> findAll(
-            @RequestParam(defaultValue = "0") @Min(0) int page,
-            @RequestParam(defaultValue = "10") @Min(1) @Max(30) int size) {
-
-        Page<CatchResponseDTO> catches = findAllCatchUseCase.execute(page, size);
-
-        return ResponseEntity.ok(catches);
     }
 
     @GetMapping("/{id}")
