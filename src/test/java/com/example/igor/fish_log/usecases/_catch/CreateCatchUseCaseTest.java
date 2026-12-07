@@ -102,7 +102,4 @@ public class CreateCatchUseCaseTest {
         verify(catchRepository, never()).save(any());
     }
 
-
-
-
 }

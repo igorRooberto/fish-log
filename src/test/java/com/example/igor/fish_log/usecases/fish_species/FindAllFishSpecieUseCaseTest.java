@@ -5,6 +5,7 @@ import com.example.igor.fish_log.domain.entities.FishSpecies;
 import com.example.igor.fish_log.repository.FishSpeciesRepository;
 import com.example.igor.fish_log.usecases.fish_species.FindAllFishSpecieUseCase;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.*;
 import java.util.List;
@@ -26,7 +27,8 @@ public class FindAllFishSpecieUseCaseTest {
     }
 
     @Test
-    void shouldReturnAllFishSpeciesSuccessfully() {
+    @DisplayName("Should Return Page Of FishSpeciesResponseDTO")
+    void shouldReturnPageOfFishSpeciesResponseDTO() {
         FishSpecies fishSpecies = mock(FishSpecies.class);
 
         when(fishSpecies.getCommonName()).thenReturn("Tucunaré");
@@ -57,4 +59,12 @@ public class FindAllFishSpecieUseCaseTest {
                 PageRequest.of(0, 10, Sort.by("id").ascending())
         );
     }
+
+    @Test
+    @DisplayName("Should Return Empty Page When Data Does Not Exist")
+    void shouldReturnEmptyPageWhenDataDoesNotExist(){
+
+    }
+
+
 }

@@ -6,6 +6,7 @@ import com.example.igor.fish_log.exception.custom.NotFoundException;
 import com.example.igor.fish_log.repository.FishSpeciesRepository;
 import com.example.igor.fish_log.usecases.fish_species.FindFishSpecieByIdUseCase;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
@@ -25,6 +26,7 @@ public class FindFishSpecieByIdUseCaseTest {
     }
 
     @Test
+    @DisplayName("Should Return Fish Specie By Id Successfully")
     void shouldReturnFishSpecieByIdSuccessfully() {
         Long id = 1L;
 
@@ -49,7 +51,8 @@ public class FindFishSpecieByIdUseCaseTest {
     }
 
     @Test
-    void shouldThrowResourceNotFoundExceptionWhenFishSpecieDoesNotExist() {
+    @DisplayName("Should Throw NotFoundException When Fish Species Not Found")
+    void shouldThrowNotFoundExceptionWhenFishSpecieNotFound() {
         Long id = 1L;
 
         when(fishSpeciesRepository.findById(id))

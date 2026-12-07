@@ -5,6 +5,7 @@ import com.example.igor.fish_log.repository.CatchRepository;
 import com.example.igor.fish_log.repository.FishSpeciesRepository;
 import com.example.igor.fish_log.usecases.fish_species.DeleteFishSpecieUseCase;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import java.util.Optional;
 
@@ -24,6 +25,7 @@ public class DeleteFishSpecieUseCaseTest {
     }
 
     @Test
+    @DisplayName("Should delete Fish Species Successfully")
     void shouldDeleteFishSpecieSuccessfully() {
         Long id = 1L;
         FishSpecies fishSpecies = mock(FishSpecies.class);
@@ -38,6 +40,7 @@ public class DeleteFishSpecieUseCaseTest {
     }
 
     @Test
+    @DisplayName("Should Not Delete Fish Species When Not Found")
     void shouldNotDeleteFishSpecieWhenNotFound() {
         Long id = 1L;
         when(fishSpeciesRepository.findById(id))
