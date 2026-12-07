@@ -21,7 +21,6 @@ import java.net.URI;
 public class BaitController {
 
     private final CreateBaitUseCase createBaitUseCase;
-    private final FindAllBaitsUseCase findAllBaitUseCase;
     private final FindBaitByIdUseCase findBaitByIdUseCase;
     private final UpdateBaitUseCase updateBaitUseCase;
     private final DeleteBaitUseCase deleteBaitUseCase;
@@ -37,16 +36,6 @@ public class BaitController {
                 .toUri();
 
         return ResponseEntity.created(location).build();
-    }
-
-    @GetMapping
-    public ResponseEntity<Page<BaitResponseDTO>> findAll(
-            @RequestParam(defaultValue = "0") @Min(0) int page,
-            @RequestParam(defaultValue = "10") @Min(1) @Max(30) int size) {
-
-        Page<BaitResponseDTO> baits = findAllBaitUseCase.execute(page, size);
-
-        return ResponseEntity.ok(baits);
     }
 
     @GetMapping("/{id}")

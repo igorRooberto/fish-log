@@ -23,7 +23,6 @@ public class FishingTripController {
 
     private final CreateFishingTripUseCase createFishingTripUseCase;
     private final DeleteFishingTripUseCase deleteFishingTripUseCase;
-    private final FindAllFishingTripsUseCase findAllFishingTripsUseCase;
     private final FindFishingTripByIdUseCase findFishingTripByIdUseCase;
     private final UpdateFishingTripUseCase updateFishingTripUseCase;
 
@@ -38,17 +37,6 @@ public class FishingTripController {
                 .toUri();
 
         return ResponseEntity.created(location).build();
-    }
-
-    @GetMapping
-    public ResponseEntity<Page<FishingTripResponseDTO>> findAllFishingTrips(
-            @RequestParam(name = "page", defaultValue = "0")
-            int page,
-
-            @RequestParam(name = "size", defaultValue = "10")
-            @Min(1) @Max(30) int size
-    ) {
-        return ResponseEntity.ok(findAllFishingTripsUseCase.execute(page, size));
     }
 
     @GetMapping("/{id}")

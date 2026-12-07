@@ -22,7 +22,6 @@ import java.net.URI;
 public class FishSpeciesController{
 
     private final CreateFishSpeciesUseCase createFishSpeciesUseCase;
-    private final FindAllFishSpecieUseCase findAllFishSpecieUseCase;
     private final FindFishSpecieByIdUseCase findFishSpecieByIdUseCase;
     private final UpdateFishSpecieUseCase updateFishSpecieUseCase;
     private final DeleteFishSpecieUseCase deleteFishSpecieUseCase;
@@ -38,17 +37,6 @@ public class FishSpeciesController{
                 .toUri();
 
         return ResponseEntity.created(location).build();
-    }
-
-    @GetMapping
-    public ResponseEntity<Page<FishSpecieResponseDTO>> findAllFishSpecies(
-            @RequestParam(name = "page", defaultValue = "0")
-            int page,
-
-            @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(30)
-            int size
-    ){
-        return ResponseEntity.ok(findAllFishSpecieUseCase.execute(page, size));
     }
 
     @GetMapping("/{id}")
