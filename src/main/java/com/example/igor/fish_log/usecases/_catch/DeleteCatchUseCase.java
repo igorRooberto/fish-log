@@ -21,6 +21,6 @@ public class DeleteCatchUseCase {
             return;
         }
 
-        catchRepository.delete(fishCatch.get());
+        catchRepository.deleteById(id);
     }
 }

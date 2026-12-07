@@ -32,7 +32,7 @@ public class DeleteCatchUseCaseTest {
         deleteCatchUseCase.execute(id);
 
         verify(catchRepository).findById(id);
-        verify(catchRepository).delete(fishCatch);
+        verify(catchRepository).deleteById(id);
     }
 
     @Test
@@ -45,6 +45,6 @@ public class DeleteCatchUseCaseTest {
         deleteCatchUseCase.execute(id);
 
         verify(catchRepository).findById(id);
-        verify(catchRepository, never()).delete(any());
+        verify(catchRepository, never()).deleteById(any());
     }
 }

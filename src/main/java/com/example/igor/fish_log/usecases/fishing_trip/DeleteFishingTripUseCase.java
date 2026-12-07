@@ -20,6 +20,6 @@ public class DeleteFishingTripUseCase {
             return;
         }
 
-        fishingTripRepository.delete(fishingTrip.get());
+        fishingTripRepository.deleteById(id);
     }
 }
