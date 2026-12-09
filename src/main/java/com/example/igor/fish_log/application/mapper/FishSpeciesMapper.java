@@ -7,9 +7,11 @@ public class FishSpeciesMapper {
 
     public static FishSpecieResponseDTO toResponseDto(FishSpecies fishSpecies){
         return FishSpecieResponseDTO.builder()
+                .id(fishSpecies.getId())
                 .commonName(fishSpecies.getCommonName())
                 .scientificName(fishSpecies.getScientificName())
                 .description(fishSpecies.getDescription())
                 .build();
     }
+
 }

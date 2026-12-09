@@ -5,6 +5,7 @@ import lombok.Builder;
 @Builder
 public record FishSpecieResponseDTO(
 
+        Long id,
         String commonName,
         String scientificName,
         String description
