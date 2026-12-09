@@ -2,6 +2,7 @@ package com.example.igor.fish_log.authorization.domain.entities;
 
 import com.example.igor.fish_log.authorization.domain.enums.UserRole;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -42,4 +43,18 @@ public class User {
     @Column(name = "role",nullable = false)
     private UserRole role;
 
+    protected User(){
+
+    }
+
+    @Builder
+    public User(Long id, String email, String passwordHash, Instant createdAt, Instant updatedAt, boolean active, UserRole role) {
+        this.id = id;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.active = active;
+        this.role = role;
+    }
 }

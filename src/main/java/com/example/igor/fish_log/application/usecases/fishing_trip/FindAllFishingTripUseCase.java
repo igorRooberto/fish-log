@@ -16,13 +16,13 @@ public class FindAllFishingTripUseCase {
 
     private final FishingTripRepository fishingTripRepository;
 
-    public Page<FishingTripSummaryDTO> execute(int page, int size){
+    public Page<FishingTripSummaryDTO> execute(Long userId, int page, int size){
         Pageable pageable = PageRequest.of(
                 page,
                 size,
-                Sort.by("id").ascending()
+                Sort.by("startDateTime").descending()
         );
 
-        return fishingTripRepository.findAll(pageable).map(FishingTripMapper::toSummary);
+        return fishingTripRepository.findByUser_Id(userId, pageable).map(FishingTripMapper::toSummary);
     }
 }

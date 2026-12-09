@@ -5,6 +5,7 @@ import com.example.igor.fish_log.application.domain.dto._catch.response.CatchRes
 import com.example.igor.fish_log.application.domain.entities.Catch;
 import com.example.igor.fish_log.application.domain.entities.FishSpecies;
 import com.example.igor.fish_log.application.domain.entities.FishingTrip;
+import java.util.List;
 
 public class CatchMapper {
 
@@ -20,15 +21,15 @@ public class CatchMapper {
                 .build();
     }
 
-    public static CatchResponseDTO toResponseDTO(Catch fishCatch) {
-        return CatchResponseDTO.builder()
-                .id(fishCatch.getId())
-                .weight(fishCatch.getWeight())
-                .length(fishCatch.getLength())
-                .caughtAt(fishCatch.getCaughtAt())
-                .notes(fishCatch.getNotes())
-                .fishingTripId(fishCatch.getFishingTrip().getId())
-                .fishSpeciesId(fishCatch.getFishSpecies().getId())
-                .build();
+    public static List<CatchResponseDTO> ListCatchesToListCatchResponseDTO(List<Catch> catchList){
+        return catchList.stream().map( c ->
+                CatchResponseDTO.builder()
+                        .id(c.getId())
+                        .weight(c.getWeight())
+                        .length(c.getLength())
+                        .caughtAt(c.getCaughtAt())
+                        .notes(c.getNotes())
+                        .fishSpecie(FishSpeciesMapper.toResponseDto(c.getFishSpecies()))
+                        .build()).toList();
     }
 }

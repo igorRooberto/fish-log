@@ -2,7 +2,6 @@ package com.example.igor.fish_log.application.controller;
 
 import com.example.igor.fish_log.application.domain.dto.bait.response.BaitResponseDTO;
 import com.example.igor.fish_log.application.usecases.bait.FindBaitByIdUseCase;
-import com.example.igor.fish_log.usecases.bait.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;

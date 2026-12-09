@@ -4,7 +4,6 @@ import com.example.igor.fish_log.application.domain.dto._catch.request.CatchRequ
 import com.example.igor.fish_log.application.usecases._catch.CreateCatchUseCase;
 import com.example.igor.fish_log.application.usecases._catch.DeleteCatchUseCase;
 import com.example.igor.fish_log.application.usecases._catch.UpdateCatchUseCase;
-import com.example.igor.fish_log.usecases._catch.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

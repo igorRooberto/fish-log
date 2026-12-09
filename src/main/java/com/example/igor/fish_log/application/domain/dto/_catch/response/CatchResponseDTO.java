@@ -1,5 +1,6 @@
 package com.example.igor.fish_log.application.domain.dto._catch.response;
 
+import com.example.igor.fish_log.application.domain.dto.fish_species.response.FishSpecieResponseDTO;
 import lombok.Builder;
 
 import java.math.BigDecimal;
@@ -13,7 +14,6 @@ public record CatchResponseDTO(
         BigDecimal length,
         LocalDateTime caughtAt,
         String notes,
-        Long fishingTripId,
-        Long fishSpeciesId
+        FishSpecieResponseDTO fishSpecie
 ) {
 }
