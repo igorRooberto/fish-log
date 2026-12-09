@@ -20,48 +20,4 @@ Fish Log é uma API REST desenvolvida com Java 21 e Spring Boot para centralizar
 
 Fish Log é acessível, testado e oferece uma base sólida para aplicações modernas de registro de pesca.
 
-## Uso e Endpoints da API
-
-A API disponibiliza os seguintes recursos REST sob o prefixo base `/api/v1`:
-
-### Pescarias (`/api/v1/fishing-trips`)
-
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/fishing-trips` | Registra uma nova pescaria |
-| `GET` | `/api/v1/fishing-trips` | Lista todas as pescarias |
-| `GET` | `/api/v1/fishing-trips/{id}` | Busca uma pescaria pelo ID |
-| `PUT` | `/api/v1/fishing-trips/{id}` | Atualiza uma pescaria |
-| `DELETE` | `/api/v1/fishing-trips/{id}` | Remove uma pescaria |
-
-### Capturas (`/api/v1/catches`)
-
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/catches` | Registra uma nova captura |
-| `GET` | `/api/v1/catches` | Lista todas as capturas |
-| `GET` | `/api/v1/catches/{id}` | Busca uma captura pelo ID |
-| `PUT` | `/api/v1/catches/{id}` | Atualiza uma captura |
-| `DELETE` | `/api/v1/catches/{id}` | Remove uma captura |
-
-### Espécies de Peixes (`/api/v1/fish-species`)
-
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/fish-species` | Cadastra uma nova espécie |
-| `GET` | `/api/v1/fish-species` | Lista todas as espécies |
-| `GET` | `/api/v1/fish-species/{id}` | Busca uma espécie pelo ID |
-| `PUT` | `/api/v1/fish-species/{id}` | Atualiza uma espécie |
-| `DELETE` | `/api/v1/fish-species/{id}` | Remove uma espécie |
-
-### Iscas (`/api/v1/baits`)
-
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/baits` | Cadastra uma nova isca |
-| `GET` | `/api/v1/baits` | Lista todas as iscas |
-| `GET` | `/api/v1/baits/{id}` | Busca uma isca pelo ID |
-| `PUT` | `/api/v1/baits/{id}` | Atualiza uma isca |
-| `DELETE` | `/api/v1/baits/{id}` | Remove uma isca |
-
 
