@@ -55,14 +55,12 @@ public class Catch {
             BigDecimal length,
             LocalDateTime caughtAt,
             String notes,
-            FishingTrip fishingTrip,
             FishSpecies fishSpecies
     ) {
         this.weight = weight;
         this.length = length;
         this.caughtAt = caughtAt;
         this.notes = notes;
-        this.fishingTrip = fishingTrip;
         this.fishSpecies = fishSpecies;
     }
 }

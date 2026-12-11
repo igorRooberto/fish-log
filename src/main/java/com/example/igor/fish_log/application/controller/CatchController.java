@@ -1,12 +1,14 @@
 package com.example.igor.fish_log.application.controller;
 
 import com.example.igor.fish_log.application.domain.dto._catch.request.CatchRequestDTO;
+import com.example.igor.fish_log.application.domain.dto._catch.request.UpdateCatchRequestDTO;
 import com.example.igor.fish_log.application.usecases._catch.CreateCatchUseCase;
 import com.example.igor.fish_log.application.usecases._catch.DeleteCatchUseCase;
 import com.example.igor.fish_log.application.usecases._catch.UpdateCatchUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -24,8 +26,10 @@ public class CatchController {
     private final DeleteCatchUseCase deleteCatchUseCase;
 
     @PostMapping
-    public ResponseEntity<Void> create(@Valid @RequestBody CatchRequestDTO requestDTO) {
-        Long id = createCatchUseCase.execute(requestDTO);
+    public ResponseEntity<Void> create(
+            @AuthenticationPrincipal String userId,
+            @RequestBody @Valid CatchRequestDTO requestDTO) {
+        Long id = createCatchUseCase.execute(Long.valueOf(userId) ,requestDTO);
 
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -37,16 +41,21 @@ public class CatchController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> update(@PathVariable Long id, @Valid @RequestBody CatchRequestDTO requestDTO) {
+    public ResponseEntity<Void> update(
+            @AuthenticationPrincipal String userId,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateCatchRequestDTO requestDTO) {
 
-        updateCatchUseCase.execute(id, requestDTO);
+        updateCatchUseCase.execute(Long.valueOf(userId),id, requestDTO);
 
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        deleteCatchUseCase.execute(id);
+    public ResponseEntity<Void> delete(
+            @AuthenticationPrincipal String userId,
+            @PathVariable Long id) {
+        deleteCatchUseCase.execute(Long.valueOf(userId),id);
 
         return ResponseEntity.noContent().build();
     }
