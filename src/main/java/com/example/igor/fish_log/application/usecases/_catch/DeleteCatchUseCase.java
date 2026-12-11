@@ -2,6 +2,8 @@ package com.example.igor.fish_log.application.usecases._catch;
 
 import com.example.igor.fish_log.application.domain.entities.Catch;
 import com.example.igor.fish_log.application.repository.CatchRepository;
+import com.example.igor.fish_log.shared.exception.custom.ForbiddenException;
+import com.example.igor.fish_log.shared.exception.custom.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,12 +15,14 @@ public class DeleteCatchUseCase {
 
     private final CatchRepository catchRepository;
 
-    public void execute(Long id) {
+    public void execute(Long userId,Long id) {
 
-        Optional<Catch> fishCatch = catchRepository.findById(id);
+        if (!catchRepository.existsById(id)) {
+            throw new NotFoundException("Catch Not Found");
+        }
 
-        if(fishCatch.isEmpty()){
-            return;
+        if(!catchRepository.existsByIdAndFishingTripUserId(id, userId)){
+            throw new ForbiddenException("You do not have permission to delete this catch");
         }
 
         catchRepository.deleteById(id);

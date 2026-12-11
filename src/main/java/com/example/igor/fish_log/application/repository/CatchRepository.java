@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CatchRepository extends JpaRepository<Catch, Long> {
 
-    boolean existsByFishSpeciesId(Long fishSpecieId);
+    boolean existsByIdAndFishingTripUserId(Long catchId, Long userId);
 }
