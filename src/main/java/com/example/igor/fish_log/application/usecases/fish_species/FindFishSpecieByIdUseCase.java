@@ -20,4 +20,6 @@ public class FindFishSpecieByIdUseCase {
 
         return FishSpeciesMapper.toResponseDto(fishSpecies);
     }
+
+
 }
