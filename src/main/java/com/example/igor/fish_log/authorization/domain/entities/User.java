@@ -39,6 +39,9 @@ public class User {
     @Column(name = "active",nullable = false)
     private boolean active;
 
+    @Column(name = "email_verified",nullable = false)
+    private boolean emailVerified;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "role",nullable = false)
     private UserRole role;
@@ -48,13 +51,14 @@ public class User {
     }
 
     @Builder
-    public User(Long id, String email, String passwordHash, Instant createdAt, Instant updatedAt, boolean active, UserRole role) {
+    public User(Long id, String email, String passwordHash, Instant createdAt, Instant updatedAt, boolean active, boolean emailVerified, UserRole role) {
         this.id = id;
         this.email = email;
         this.passwordHash = passwordHash;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.active = active;
+        this.emailVerified = emailVerified;
         this.role = role;
     }
 }
