@@ -6,17 +6,17 @@ import jakarta.validation.constraints.Pattern;
 
 public record RegisterUserRequestDTO(
 
-        @NotBlank(message = "Email is required.")
+        @NotBlank(message = "Email is required")
         @Email(
                 regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
-                message = "Please provide a valid email address."
+                message = "Please provide a valid email address"
         )
         String email,
 
-        @NotBlank(message = "Password is required.")
+        @NotBlank(message = "Password is required")
         @Pattern(
                 regexp = "^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$",
-                message = "Password must be at least 8 characters long and include at least one uppercase letter and one special character."
+                message = "Password must be at least 8 characters long and include at least one uppercase letter and one special character"
         )
         String password
 ) {
