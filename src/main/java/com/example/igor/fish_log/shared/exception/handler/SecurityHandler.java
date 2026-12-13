@@ -1,5 +1,7 @@
 package com.example.igor.fish_log.shared.exception.handler;
 
+import com.auth0.jwt.exceptions.JWTCreationException;
+import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.example.igor.fish_log.shared.exception.custom.ForbiddenException;
 import com.example.igor.fish_log.shared.exception.response.ErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,5 +27,33 @@ public class SecurityHandler {
         );
 
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorMessage);
+    }
+
+    @ExceptionHandler(JWTCreationException.class)
+    public ResponseEntity<ErrorMessage> handleJwtCreationException(JWTCreationException ex, HttpServletRequest request) {
+        ErrorMessage errorMessage = new ErrorMessage(
+                Instant.now(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "INTERNAL SERVER ERROR",
+                ex.getMessage(),
+                request.getRequestURI(),
+                List.of()
+        );
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorMessage);
+    }
+
+    @ExceptionHandler(JWTVerificationException.class)
+    public ResponseEntity<ErrorMessage> handleJwtVerificationException(JWTVerificationException ex, HttpServletRequest request) {
+        ErrorMessage errorMessage = new ErrorMessage(
+                Instant.now(),
+                401,
+                "UNAUTHORIZED",
+                ex.getMessage(),
+                request.getRequestURI(),
+                List.of()
+        );
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorMessage);
     }
 }
