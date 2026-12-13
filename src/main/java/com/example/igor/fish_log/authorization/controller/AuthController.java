@@ -26,7 +26,7 @@ public class AuthController {
 
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
-                .path("/userId")
+                .path("/{userId}")
                 .buildAndExpand(userId)
                 .toUri();
 
