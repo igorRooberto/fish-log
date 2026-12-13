@@ -25,8 +25,8 @@ public class AuthController {
         Long userId = registerUserUseCase.execute(dto);
 
         URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/userId")
+                .fromCurrentContextPath()
+                .path("/api/v1/users/{userId}")
                 .buildAndExpand(userId)
                 .toUri();
 
