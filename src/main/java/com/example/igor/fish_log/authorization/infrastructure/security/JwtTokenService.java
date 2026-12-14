@@ -5,6 +5,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.example.igor.fish_log.authorization.domain.entities.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -12,7 +13,10 @@ import java.time.temporal.ChronoUnit;
 @Service
 public class JwtTokenService {
 
+    @Value("${SECRET_KEY_ACESS_TOKEN_JWT}")
     private String accessSecret;
+
+    @Value("${SECRET_KEY_REFRESH_TOKEN_JWT}")
     private String refreshSecret;
 
     public String generateJwtAccessToken(User user){
