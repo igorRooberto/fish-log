@@ -1,6 +1,7 @@
 package com.example.igor.fish_log.application.usecases.fishing_trip;
 
 import com.example.igor.fish_log.application.domain.dto._catch.response.CatchResponseDTO;
+import com.example.igor.fish_log.application.domain.dto._catch.response.CatchSummaryDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripResponseDTO;
 import com.example.igor.fish_log.application.domain.entities.Catch;
 import com.example.igor.fish_log.application.domain.entities.FishSpecies;
@@ -85,18 +86,12 @@ class FindFishingTripByIdUseCaseTest {
         assertEquals(fishingTrip.getNotes(), response.notes());
         assertEquals(1, response.catches().size());
 
-        CatchResponseDTO catchResponse = response.catches().getFirst();
-        assertEquals(catchItem.getId(), catchResponse.id());
-        assertEquals(catchItem.getWeight(), catchResponse.weight());
-        assertEquals(catchItem.getLength(), catchResponse.length());
-        assertEquals(catchItem.getCaughtAt(), catchResponse.caughtAt());
-        assertEquals(catchItem.getNotes(), catchResponse.notes());
-        assertEquals(species.getId(), catchResponse.fishSpecie().id());
-        assertEquals(species.getCommonName(), catchResponse.fishSpecie().commonName());
-        assertEquals(species.getScientificName(), catchResponse.fishSpecie().scientificName());
-        assertEquals(species.getDescription(), catchResponse.fishSpecie().description());
+        CatchSummaryDTO catchSummaryDTO = response.catches().getFirst();
+        assertEquals(catchItem.getId(), catchSummaryDTO.id());
+        assertEquals(catchItem.getFishSpecies().getId(), catchSummaryDTO.fishSpecieSummaryDTO().id());
+        assertEquals(catchItem.getFishSpecies().getCommonName(), catchSummaryDTO.fishSpecieSummaryDTO().commonName());
 
-        verify(fishingTripRepository).findByIdWithCatches(fishingTripId);
+        verify(fishingTripRepository, times(1)).findByIdWithCatches(fishingTripId);
     }
 
     @Test

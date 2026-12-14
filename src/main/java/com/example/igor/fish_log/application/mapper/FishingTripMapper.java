@@ -1,6 +1,7 @@
 package com.example.igor.fish_log.application.mapper;
 
 import com.example.igor.fish_log.application.domain.dto._catch.response.CatchResponseDTO;
+import com.example.igor.fish_log.application.domain.dto._catch.response.CatchSummaryDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.request.FishingTripRequestDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripResponseDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripSummaryDTO;
@@ -22,7 +23,7 @@ public class FishingTripMapper {
     }
 
     public static FishingTripResponseDTO toResponseDTO(FishingTrip fishingTrip) {
-        List<CatchResponseDTO> catchResponseDTOS = CatchMapper.ListCatchesToListCatchResponseDTO(fishingTrip.getCatches());
+        List<CatchSummaryDTO> catchSummaryDTOS = CatchMapper.ListCatchesToListCatchSummaryDTO(fishingTrip.getCatches());
 
         return FishingTripResponseDTO.builder()
                 .id(fishingTrip.getId())
@@ -30,7 +31,7 @@ public class FishingTripMapper {
                 .endDateTime(fishingTrip.getEndDateTime())
                 .location(fishingTrip.getLocation())
                 .notes(fishingTrip.getNotes())
-                .catches(catchResponseDTOS)
+                .catches(catchSummaryDTOS)
                 .build();
     }
 
