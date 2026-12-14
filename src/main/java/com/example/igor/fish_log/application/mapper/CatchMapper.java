@@ -22,6 +22,17 @@ public class CatchMapper {
                 .build();
     }
 
+    public static CatchResponseDTO toResponseDTO(Catch catchSaved){
+        return CatchResponseDTO.builder()
+                .id(catchSaved.getId())
+                .weight(catchSaved.getWeight())
+                .length(catchSaved.getLength())
+                .caughtAt(catchSaved.getCaughtAt())
+                .notes(catchSaved.getNotes())
+                .fishSpecie(FishSpeciesMapper.toResponseDto(catchSaved.getFishSpecies()))
+                .build();
+    }
+
     public static List<CatchSummaryDTO> ListCatchesToListCatchSummaryDTO(List<Catch> catchList) {
         return catchList.stream().map(c ->
                 CatchSummaryDTO.builder()
