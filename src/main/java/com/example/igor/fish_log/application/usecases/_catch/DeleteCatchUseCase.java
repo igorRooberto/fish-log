@@ -7,24 +7,21 @@ import com.example.igor.fish_log.shared.exception.custom.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class DeleteCatchUseCase {
 
     private final CatchRepository catchRepository;
 
-    public void execute(Long userId,Long id) {
+    public void execute(Long userId,Long tripId,Long catchId) {
 
-        if (!catchRepository.existsById(id)) {
-            throw new NotFoundException("Catch Not Found");
-        }
+        Catch catchSaved = catchRepository.findByIdAndFishingTripId(catchId, tripId)
+                .orElseThrow(() -> new NotFoundException("Catch Not Found in Fishing Trip"));
 
-        if(!catchRepository.existsByIdAndFishingTripUserId(id, userId)){
+        if (!catchSaved.getFishingTrip().getUser().getId().equals(userId)) {
             throw new ForbiddenException("You do not have permission to delete this catch");
         }
 
-        catchRepository.deleteById(id);
+        catchRepository.delete(catchSaved);
     }
 }

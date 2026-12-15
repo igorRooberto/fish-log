@@ -3,8 +3,10 @@ package com.example.igor.fish_log.application.usecases._catch;
 import com.example.igor.fish_log.application.domain.dto._catch.request.UpdateCatchRequestDTO;
 import com.example.igor.fish_log.application.domain.entities.Catch;
 import com.example.igor.fish_log.application.domain.entities.FishSpecies;
+import com.example.igor.fish_log.application.domain.entities.FishingTrip;
 import com.example.igor.fish_log.application.repository.CatchRepository;
 import com.example.igor.fish_log.application.repository.FishSpeciesRepository;
+import com.example.igor.fish_log.authorization.domain.entities.User;
 import com.example.igor.fish_log.shared.exception.custom.ForbiddenException;
 import com.example.igor.fish_log.shared.exception.custom.NotFoundException;
 import org.junit.jupiter.api.BeforeEach;
@@ -35,7 +37,7 @@ class UpdateCatchUseCaseTest {
                 new BigDecimal("45.0"),
                 LocalDateTime.now(),
                 "Caught near the rocks",
-                1L
+                12L
         );
     }
 
@@ -44,23 +46,34 @@ class UpdateCatchUseCaseTest {
     void shouldUpdateCatchSuccessfully(){
         //arrange
         Long userId = 1L;
-        Long catchId = 1L;
-        Long fishSpecieId = 1L;
+        Long catchId = 10L;
+        Long tripId = 11L;
+        Long fishSpecieId = 12L;
 
-        Catch catchSaved = Catch.builder()
-                .id(catchId)
+        User user = User.builder()
+                .id(userId)
+                .build();
+
+        FishingTrip fishingTrip = FishingTrip.builder()
+                .id(1L)
+                .user(user)
                 .build();
 
         FishSpecies fishSpecie = FishSpecies.builder()
                 .id(fishSpecieId)
+                .commonName("Peacock Bass")
                 .build();
 
-        when(catchRepository.findById(catchId)).thenReturn(Optional.of(catchSaved));
-        when(catchRepository.existsByIdAndFishingTripUserId(catchId, userId)).thenReturn(true);
-        when(fishSpeciesRepository.findById(updateCatchRequestDTO.fishSpeciesId())).thenReturn(Optional.of(fishSpecie));
+        Catch catchSaved = Catch.builder()
+                .id(1L)
+                .fishingTrip(fishingTrip)
+                .build();
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.of(catchSaved));
+        when(fishSpeciesRepository.findById(fishSpecieId)).thenReturn(Optional.of(fishSpecie));
 
         //act
-        updateCatchUseCase.execute(userId, catchId, updateCatchRequestDTO);
+        updateCatchUseCase.execute(userId, tripId, catchId, updateCatchRequestDTO);
 
         //assert
         assertEquals(updateCatchRequestDTO.weight(), catchSaved.getWeight());
@@ -75,16 +88,17 @@ class UpdateCatchUseCaseTest {
     void shouldThrowNotFoundExceptionWhenCatchIsNotFound(){
         //arrange
         Long userId = 1L;
-        Long catchId = 1L;
-        when(catchRepository.findById(catchId)).thenReturn(Optional.empty());
+        Long catchId = 10L;
+        Long tripId = 11L;
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.empty());
 
         //act
         NotFoundException exception = assertThrows(NotFoundException.class,
-                () -> updateCatchUseCase.execute(userId, catchId, updateCatchRequestDTO));
+                () -> updateCatchUseCase.execute(userId, tripId, catchId, updateCatchRequestDTO));
 
         //assert
-        assertEquals("Catch Not Found", exception.getMessage());
-        verify(catchRepository, never()).existsByIdAndFishingTripUserId(anyLong(), anyLong());
+        assertEquals("Catch not found in this fishing trip", exception.getMessage());
         verify(fishSpeciesRepository, never()).findById(anyLong());
     }
 
@@ -92,18 +106,30 @@ class UpdateCatchUseCaseTest {
     @DisplayName("Should Throw ForbiddenException When User Is Not Owner")
     void shouldThrowForbiddenExceptionWhenUserIsNotOwner(){
         //arrange
+        Long ownerId = 2L;
         Long userId = 1L;
-        Long catchId = 1L;
-        Catch catchSaved = Catch.builder()
-                .id(catchId)
+        Long catchId = 10L;
+        Long tripId = 11L;
+
+        User user = User.builder()
+                .id(ownerId)
                 .build();
 
-        when(catchRepository.findById(catchId)).thenReturn(Optional.of(catchSaved));
-        when(catchRepository.existsByIdAndFishingTripUserId(catchId, userId)).thenReturn(false);
+        FishingTrip fishingTrip = FishingTrip.builder()
+                .id(1L)
+                .user(user)
+                .build();
+
+        Catch catchSaved = Catch.builder()
+                .id(1L)
+                .fishingTrip(fishingTrip)
+                .build();
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.of(catchSaved));
 
         //act
         ForbiddenException exception = assertThrows(ForbiddenException.class,
-                () -> updateCatchUseCase.execute(userId, catchId, updateCatchRequestDTO));
+                () -> updateCatchUseCase.execute(userId, tripId, catchId, updateCatchRequestDTO));
 
         //assert
         assertEquals("You do not have permission to update this catch", exception.getMessage());
@@ -114,23 +140,36 @@ class UpdateCatchUseCaseTest {
     @DisplayName("Should Throw NotFoundException When Fish Specie Is Not Found")
     void shouldThrowNotFoundExceptionWhenFishSpecieIsNotFound(){
         //arrange
+        //arrange
         Long userId = 1L;
-        Long catchId = 1L;
-        Long fishSpecieId = 10L;
-        Catch catchSaved = Catch.builder()
-                .id(catchId)
+        Long catchId = 10L;
+        Long tripId = 11L;
+        Long fishSpecieId = 12L;
+
+        User user = User.builder()
+                .id(userId)
                 .build();
 
-        when(catchRepository.findById(catchId)).thenReturn(Optional.of(catchSaved));
-        when(catchRepository.existsByIdAndFishingTripUserId(catchId, userId)).thenReturn(true);
+        FishingTrip fishingTrip = FishingTrip.builder()
+                .id(1L)
+                .user(user)
+                .build();
+
+        Catch catchSaved = Catch.builder()
+                .id(1L)
+                .fishingTrip(fishingTrip)
+                .build();
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.of(catchSaved));
         when(fishSpeciesRepository.findById(fishSpecieId)).thenReturn(Optional.empty());
 
         //act
         NotFoundException exception = assertThrows(NotFoundException.class,
-                () -> updateCatchUseCase.execute(userId, catchId, updateCatchRequestDTO));
+                () -> updateCatchUseCase.execute(userId, tripId, catchId, updateCatchRequestDTO));
 
         //assert
         assertEquals("Fish Species Not Found", exception.getMessage());
+        verify(fishSpeciesRepository, times(1)).findById(fishSpecieId);
     }
 
 }
