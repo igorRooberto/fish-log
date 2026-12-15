@@ -19,12 +19,12 @@ public class UpdateCatchUseCase {
     private final FishSpeciesRepository fishSpeciesRepository;
 
     @Transactional
-    public void execute(Long userId, Long catchId, UpdateCatchRequestDTO requestDTO) {
+    public void execute(Long userId,Long tripId, Long catchId, UpdateCatchRequestDTO requestDTO) {
 
-        Catch fishCatch = catchRepository.findById(catchId)
-                .orElseThrow(() -> new NotFoundException("Catch Not Found"));
+        Catch fishCatch = catchRepository.findByIdAndFishingTripId(catchId, tripId)
+                .orElseThrow(() -> new NotFoundException("Catch not found in this fishing trip"));
 
-        if(!catchRepository.existsByIdAndFishingTripUserId(catchId, userId)){
+        if (!fishCatch.getFishingTrip().getUser().getId().equals(userId)) {
             throw new ForbiddenException("You do not have permission to update this catch");
         }
 

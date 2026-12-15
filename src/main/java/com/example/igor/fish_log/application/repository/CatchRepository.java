@@ -21,5 +21,15 @@ public interface CatchRepository extends JpaRepository<Catch, Long> {
             @Param("tripId") Long tripId
     );
 
-    boolean existsByIdAndFishingTripUserId(Long catchId, Long userId);
+    @Query("""
+    SELECT c FROM Catch c
+    JOIN FETCH c.fishingTrip ft
+    WHERE c.id = :catchId AND ft.id = :tripId
+""")
+    Optional<Catch> findByIdAndFishingTripId(
+            @Param("catchId") Long catchId,
+            @Param("tripId") Long tripId
+    );
+
+
 }

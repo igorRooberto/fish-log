@@ -16,7 +16,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/api/v1/catch")
+@RequestMapping("/api/v1/fishing-trips/{tripId}/catches")
 @RequiredArgsConstructor
 @Validated
 public class CatchController {
@@ -40,22 +40,24 @@ public class CatchController {
         return ResponseEntity.created(location).build();
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{catchId}")
     public ResponseEntity<Void> update(
             @AuthenticationPrincipal String userId,
-            @PathVariable Long id,
+            @PathVariable Long tripId,
+            @PathVariable Long catchId,
             @Valid @RequestBody UpdateCatchRequestDTO requestDTO) {
 
-        updateCatchUseCase.execute(Long.valueOf(userId),id, requestDTO);
+        updateCatchUseCase.execute(Long.valueOf(userId),tripId,catchId, requestDTO);
 
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{catchId}")
     public ResponseEntity<Void> delete(
             @AuthenticationPrincipal String userId,
-            @PathVariable Long id) {
-        deleteCatchUseCase.execute(Long.valueOf(userId),id);
+            @PathVariable Long tripId,
+            @PathVariable Long catchId) {
+        deleteCatchUseCase.execute(Long.valueOf(userId),tripId,catchId);
 
         return ResponseEntity.noContent().build();
     }

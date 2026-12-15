@@ -1,11 +1,18 @@
 package com.example.igor.fish_log.application.usecases._catch;
 
+import com.example.igor.fish_log.application.domain.entities.Catch;
+import com.example.igor.fish_log.application.domain.entities.FishingTrip;
 import com.example.igor.fish_log.application.repository.CatchRepository;
+import com.example.igor.fish_log.authorization.domain.entities.User;
 import com.example.igor.fish_log.shared.exception.custom.ForbiddenException;
 import com.example.igor.fish_log.shared.exception.custom.NotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -28,15 +35,29 @@ class DeleteCatchUseCaseTest {
         //arrange
         Long userId = 1L;
         Long catchId = 10L;
+        Long tripId = 11L;
 
-        when(catchRepository.existsById(catchId)).thenReturn(true);
-        when(catchRepository.existsByIdAndFishingTripUserId(catchId, userId)).thenReturn(true);
+        User user = User.builder()
+                .id(userId)
+                .build();
+
+        FishingTrip fishingTrip = FishingTrip.builder()
+                .id(1L)
+                .user(user)
+                .build();
+
+        Catch catchSaved = Catch.builder()
+                .id(1L)
+                .fishingTrip(fishingTrip)
+                .build();
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.of(catchSaved));
 
         //act
-        deleteCatchUseCase.execute(userId, catchId);
+        deleteCatchUseCase.execute(userId, tripId, catchId);
 
         //assert
-        verify(catchRepository, times(1)).deleteById(catchId);
+        verify(catchRepository, times(1)).delete(catchSaved);
     }
 
     @Test
@@ -45,16 +66,17 @@ class DeleteCatchUseCaseTest {
         //arrange
         Long userId = 1L;
         Long catchId = 10L;
-        when(catchRepository.existsById(catchId)).thenReturn(false);
+        Long tripId = 11L;
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.empty());
 
         //act
         NotFoundException exception = assertThrows(NotFoundException.class,
-                () -> deleteCatchUseCase.execute(userId, catchId));
+                () -> deleteCatchUseCase.execute(userId, tripId, catchId));
 
         //assert
-        assertEquals("Catch Not Found", exception.getMessage());
-        verify(catchRepository, never()).existsByIdAndFishingTripUserId(catchId, userId);
-        verify(catchRepository, never()).deleteById(anyLong());
+        assertEquals("Catch Not Found in Fishing Trip", exception.getMessage());
+        verify(catchRepository, never()).delete(any(Catch.class));
     }
 
     @Test
@@ -62,18 +84,32 @@ class DeleteCatchUseCaseTest {
     void shouldThrowForbiddenExceptionWhenUserIsNotOwner(){
         //arrange
         Long userId = 1L;
+        Long ownerId = 2L;
         Long catchId = 10L;
+        Long tripId = 11L;
 
-        when(catchRepository.existsById(catchId)).thenReturn(true);
-        when(catchRepository.existsByIdAndFishingTripUserId(catchId, userId)).thenReturn(false);
+        User user = User.builder()
+                .id(ownerId)
+                .build();
+
+        FishingTrip fishingTrip = FishingTrip.builder()
+                .id(1L)
+                .user(user)
+                .build();
+
+        Catch catchSaved = Catch.builder()
+                .id(1L)
+                .fishingTrip(fishingTrip)
+                .build();
+
+        when(catchRepository.findByIdAndFishingTripId(catchId, tripId)).thenReturn(Optional.of(catchSaved));
 
         //act
-        ForbiddenException exception = assertThrows(ForbiddenException.class,
-                () -> deleteCatchUseCase.execute(userId, catchId));
+        ForbiddenException exception = assertThrows(ForbiddenException.class, () -> deleteCatchUseCase.execute(userId, tripId, catchId));
 
         //assert
         assertEquals("You do not have permission to delete this catch", exception.getMessage());
-        verify(catchRepository, never()).deleteById(anyLong());
+        verify(catchRepository, never()).delete(catchSaved);
     }
 
 }
