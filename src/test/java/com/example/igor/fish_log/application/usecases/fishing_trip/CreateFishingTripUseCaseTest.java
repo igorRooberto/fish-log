@@ -10,10 +10,8 @@ import com.example.igor.fish_log.shared.exception.custom.UnprocessableEntityExce
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -32,8 +30,7 @@ class CreateFishingTripUseCaseTest {
         createFishingTripUseCase = new CreateFishingTripUseCase(fishingTripRepository, userRepository);
 
         requestDTO = new FishingTripRequestDTO(
-                LocalDateTime.of(2026, 12, 8, 6, 30),
-                LocalDateTime.of(2026, 12, 8, 14, 0),
+                LocalDate.now(),
                 "Lago Paranoá - Brasília, DF",
                 "Pescaria matinal com foco em tucunaré utilizando iscas de superfície."
         );
@@ -65,24 +62,23 @@ class CreateFishingTripUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should Throw UnprocessableEntityException When Start Date Time Is After End Date Time")
-    void shouldThrowUnprocessableEntityExceptionWhenStartDateTimeIsAfterEndDateTime(){
+    @DisplayName("Should Throw UnprocessableEntityException When TripDate Is In The Past")
+    void shouldThrowUnprocessableEntityExceptionWhenTripDateIsInThePast(){
         //arrange
         Long userId = 1L;
 
-        FishingTripRequestDTO startAfterEndRequest = new FishingTripRequestDTO(
-                LocalDateTime.of(2026, 12, 8, 16, 0),
-                LocalDateTime.of(2026, 12, 8, 10, 0),
+        FishingTripRequestDTO tripDateInPast = new FishingTripRequestDTO(
+                LocalDate.of(2026, 12, 8),
                 "Lago Paranoá - Brasília, DF",
                 "Teste de validação de intervalo de datas"
         );
 
         //act
         UnprocessableEntityException exception = assertThrows(UnprocessableEntityException.class,
-                () -> createFishingTripUseCase.execute(userId, startAfterEndRequest));
+                () -> createFishingTripUseCase.execute(userId, tripDateInPast));
 
         //assert
-        assertEquals("End date and time must be after start date and time", exception.getMessage());
+        assertEquals("Trip date cannot be in the past", exception.getMessage());
         verify(userRepository, never()).findById(any());
         verify(fishingTripRepository, never()).save(any());
     }

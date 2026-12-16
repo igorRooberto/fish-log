@@ -1,6 +1,7 @@
 package com.example.igor.fish_log.application.controller;
 
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.request.FishingTripRequestDTO;
+import com.example.igor.fish_log.application.domain.dto.fishing_trip.request.UpdateFishingTripRequestDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripResponseDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripSummaryDTO;
 import com.example.igor.fish_log.application.usecases.fishing_trip.*;
@@ -62,7 +63,7 @@ public class FishingTripController {
     @PutMapping("/{id}")
     public ResponseEntity<Void> updateFishingTrip(
             @AuthenticationPrincipal String userId,
-            @RequestBody @Valid FishingTripRequestDTO requestDTO,
+            @RequestBody @Valid UpdateFishingTripRequestDTO requestDTO,
             @PathVariable Long id) {
         updateFishingTripUseCase.execute(Long.valueOf(userId),id, requestDTO);
         return ResponseEntity.noContent().build();

@@ -11,6 +11,8 @@ import com.example.igor.fish_log.application.repository.FishingTripRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 @Service
 @RequiredArgsConstructor
 public class CreateFishingTripUseCase {
@@ -20,8 +22,8 @@ public class CreateFishingTripUseCase {
 
     public Long execute(Long userId ,FishingTripRequestDTO requestDTO){
 
-        if(requestDTO.endDateTime().isBefore(requestDTO.startDateTime())){
-            throw new UnprocessableEntityException("End date and time must be after start date and time");
+        if(requestDTO.tripDate().isBefore(LocalDate.now())){
+            throw new UnprocessableEntityException("Trip date cannot be in the past");
         }
 
         User user = userRepository.findById(userId)

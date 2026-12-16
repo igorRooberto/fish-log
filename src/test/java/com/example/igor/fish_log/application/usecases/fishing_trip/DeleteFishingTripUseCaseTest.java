@@ -44,7 +44,7 @@ class DeleteFishingTripUseCaseTest {
         deleteFishingTripUseCase.execute(user.getId(), fishingTrip.getId());
 
         //assert
-        verify(fishingTripRepository, times(1)).deleteById(fishingTrip.getId());
+        verify(fishingTripRepository, times(1)).delete(fishingTrip);
     }
 
     @Test
@@ -61,7 +61,7 @@ class DeleteFishingTripUseCaseTest {
 
         //assert
         assertEquals("Fishing trip not found", notFoundException.getMessage());
-        verify(fishingTripRepository, never()).deleteById(any(Long.class));
+        verify(fishingTripRepository, never()).delete(any(FishingTrip.class));
     }
 
     @Test
@@ -86,7 +86,7 @@ class DeleteFishingTripUseCaseTest {
 
         //assert
         assertEquals("You do not have permission to delete this fishing trip", exception.getMessage());
-        verify(fishingTripRepository, never()).deleteById(any(Long.class));
+        verify(fishingTripRepository, never()).delete(any(FishingTrip.class));
     }
 
 }
