@@ -22,4 +22,6 @@ public interface FishingTripRepository extends JpaRepository<FishingTrip, Long> 
         WHERE ft.id = :fishingTripId
         """)
     Optional<FishingTrip> findByIdWithCatches(@Param("fishingTripId") Long fishingTripId);
+
+
 }

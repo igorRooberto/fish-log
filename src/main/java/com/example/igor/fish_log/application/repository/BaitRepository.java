@@ -7,7 +7,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface BaitRepository extends JpaRepository<Bait, Long> {
 
-    boolean existsByName(String name);
-
-    boolean existsByNameAndIdNot(String name, Long id);
 }
