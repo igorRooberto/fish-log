@@ -14,8 +14,7 @@ public class FishingTripMapper {
 
     public static FishingTrip toEntity(FishingTripRequestDTO requestDTO, User user) {
         return FishingTrip.builder()
-                .startDateTime(requestDTO.startDateTime())
-                .endDateTime(requestDTO.endDateTime())
+                .tripDate(requestDTO.tripDate())
                 .location(requestDTO.location())
                 .notes(requestDTO.notes())
                 .user(user)
@@ -27,8 +26,7 @@ public class FishingTripMapper {
 
         return FishingTripResponseDTO.builder()
                 .id(fishingTrip.getId())
-                .startDateTime(fishingTrip.getStartDateTime())
-                .endDateTime(fishingTrip.getEndDateTime())
+                .tripDate(fishingTrip.getTripDate())
                 .location(fishingTrip.getLocation())
                 .notes(fishingTrip.getNotes())
                 .catches(catchSummaryDTOS)
@@ -38,8 +36,7 @@ public class FishingTripMapper {
     public static FishingTripSummaryDTO toSummary(FishingTrip fishingTrip) {
         return FishingTripSummaryDTO.builder()
                 .id(fishingTrip.getId())
-                .startDateTime(fishingTrip.getStartDateTime())
-                .endDateTime(fishingTrip.getEndDateTime())
+                .tripDate(fishingTrip.getTripDate())
                 .location(fishingTrip.getLocation())
                 .build();
     }
