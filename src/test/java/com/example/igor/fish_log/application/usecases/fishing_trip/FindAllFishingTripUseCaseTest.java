@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -36,15 +37,14 @@ class FindAllFishingTripUseCaseTest {
 
         FishingTrip fishingTrip = FishingTrip.builder()
                 .id(1L)
-                .startDateTime(LocalDateTime.of(2026, 12, 10, 5, 0))
-                .endDateTime(LocalDateTime.of(2026, 12, 10, 11, 30))
+                .tripDate(LocalDate.of(2026, 12, 10))
                 .location("Rio Araguaia - Barra do Garças, MT")
                 .build();
 
         Pageable pageable = PageRequest.of(
                 page,
                 size,
-                Sort.by("startDateTime").descending()
+                Sort.by("tripDate").descending()
         );
 
         Page<FishingTrip> fishingTrips = new PageImpl<>(
@@ -65,8 +65,7 @@ class FindAllFishingTripUseCaseTest {
         FishingTripSummaryDTO dto = result.getContent().getFirst();
 
         assertEquals(fishingTrip.getId(), dto.id());
-        assertEquals(fishingTrip.getStartDateTime(), dto.startDateTime());
-        assertEquals(fishingTrip.getEndDateTime(), dto.endDateTime());
+        assertEquals(fishingTrip.getTripDate(), dto.tripDate());
         assertEquals(fishingTrip.getLocation(), dto.location());
     }
 
@@ -81,7 +80,7 @@ class FindAllFishingTripUseCaseTest {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
-                Sort.by("startDateTime").descending()
+                Sort.by("tripDate").descending()
         );
 
         Page<FishingTrip> fishingTrips = new PageImpl<>(

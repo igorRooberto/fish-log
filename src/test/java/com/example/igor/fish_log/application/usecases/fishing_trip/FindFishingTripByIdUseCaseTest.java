@@ -1,6 +1,5 @@
 package com.example.igor.fish_log.application.usecases.fishing_trip;
 
-import com.example.igor.fish_log.application.domain.dto._catch.response.CatchResponseDTO;
 import com.example.igor.fish_log.application.domain.dto._catch.response.CatchSummaryDTO;
 import com.example.igor.fish_log.application.domain.dto.fishing_trip.response.FishingTripResponseDTO;
 import com.example.igor.fish_log.application.domain.entities.Catch;
@@ -13,9 +12,8 @@ import com.example.igor.fish_log.shared.exception.custom.NotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -39,8 +37,7 @@ class FindFishingTripByIdUseCaseTest {
         Long userId = 1L;
         Long fishingTripId = 10L;
 
-        LocalDateTime startDateTime = LocalDateTime.of(2026, 12, 8, 6, 0);
-        LocalDateTime endDateTime = LocalDateTime.of(2026, 12, 8, 11, 30);
+        LocalDate tripDate = LocalDate.of(2026, 12, 8);
         LocalDateTime caughtAt = LocalDateTime.of(2026, 12, 8, 8, 15);
 
         User user = User.builder()
@@ -66,8 +63,7 @@ class FindFishingTripByIdUseCaseTest {
         FishingTrip fishingTrip = FishingTrip.builder()
                 .id(fishingTripId)
                 .user(user)
-                .startDateTime(startDateTime)
-                .endDateTime(endDateTime)
+                .tripDate(tripDate)
                 .location("Lago Paranoá")
                 .notes("Manhã produtiva")
                 .catches(List.of(catchItem))
@@ -80,8 +76,7 @@ class FindFishingTripByIdUseCaseTest {
 
         assertNotNull(response);
         assertEquals(fishingTrip.getId(), response.id());
-        assertEquals(fishingTrip.getStartDateTime(), response.startDateTime());
-        assertEquals(fishingTrip.getEndDateTime(), response.endDateTime());
+        assertEquals(fishingTrip.getTripDate(), response.tripDate());
         assertEquals(fishingTrip.getLocation(), response.location());
         assertEquals(fishingTrip.getNotes(), response.notes());
         assertEquals(1, response.catches().size());
