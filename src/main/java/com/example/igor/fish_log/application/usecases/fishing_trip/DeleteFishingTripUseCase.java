@@ -25,6 +25,6 @@ public class DeleteFishingTripUseCase {
             throw new ForbiddenException("You do not have permission to delete this fishing trip");
         }
 
-        fishingTripRepository.deleteById(fishingTrip.getId());
+        fishingTripRepository.delete(fishingTrip);
     }
 }

@@ -15,4 +15,5 @@ public record FishingTripRequestDTO(
 
         String notes
 ) {
+
 }

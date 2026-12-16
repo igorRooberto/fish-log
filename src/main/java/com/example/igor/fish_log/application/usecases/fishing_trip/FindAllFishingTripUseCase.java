@@ -20,7 +20,7 @@ public class FindAllFishingTripUseCase {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
-                Sort.by("startDateTime").descending()
+                Sort.by("tripDate").descending()
         );
 
         return fishingTripRepository.findByUser_Id(userId, pageable).map(FishingTripMapper::toSummary);
