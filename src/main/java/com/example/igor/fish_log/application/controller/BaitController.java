@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/baits")
 @RequiredArgsConstructor
-@Validated
 public class BaitController {
 
     private final FindAllBaitsUseCase findAllBaitsUseCase;
@@ -28,9 +27,9 @@ public class BaitController {
         return ResponseEntity.ok(findAllBaitsUseCase.execute(page, size));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<BaitResponseDTO> findById(@PathVariable Long id) {
-        BaitResponseDTO responseDTO = findBaitByIdUseCase.execute(id);
+    @GetMapping("/{baitId}")
+    public ResponseEntity<BaitResponseDTO> findById(@PathVariable Long baitId) {
+        BaitResponseDTO responseDTO = findBaitByIdUseCase.execute(baitId);
 
         return ResponseEntity.ok(responseDTO);
     }
