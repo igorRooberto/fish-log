@@ -19,6 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
+
 import java.util.List;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -30,9 +31,6 @@ class BaitControllerWebTest {
 
     @Autowired
     private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @MockitoBean
     private FindAllBaitsUseCase findAllBaitsUseCase;
@@ -219,7 +217,6 @@ class BaitControllerWebTest {
                     .andExpect(jsonPath("$.status").value(404))
                     .andExpect(jsonPath("$.error").value("NOT_FOUND"))
                     .andExpect(jsonPath("$.message").value(message))
-                    .andExpect(jsonPath("$.message").value(message))
                     .andExpect(jsonPath("$.pathURI").value("/api/v1/baits/1"))
                     .andExpect(jsonPath("$.details").isArray());
 
@@ -246,8 +243,7 @@ class BaitControllerWebTest {
                     .andExpect(jsonPath("$.details").isArray())
                     .andExpect(jsonPath("$.details.length()").value(1))
                     .andExpect(jsonPath("$.details[0].field").value("baitId"))
-                    .andExpect(jsonPath("$.details[0].message")
-                            .value("Invalid value 'abc'. Expected type: Long"));
+                    .andExpect(jsonPath("$.details[0].message").value("Invalid value 'abc'. Expected type: Long"));
 
             verifyNoInteractions(findBaitByIdUseCase);
         }
