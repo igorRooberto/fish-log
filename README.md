@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/Spring_Boot-4.1.3-brightgreen" alt="Spring Boot 4.1.3">
   <img src="https://img.shields.io/badge/Maven-Build-blue" alt="Maven">
   <img src="https://img.shields.io/badge/OpenAPI-3.0-green" alt="OpenAPI">
+  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-orange" alt="Status" />
 </p>
 
 ## Sobre o Fish Log
